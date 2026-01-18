@@ -4,16 +4,16 @@ spring:
 
   data:
     mongodb:
-      uri: ${SPRING_DATA_MONGODB_URI:mongodb://deal-pipeline-mongo:27017/deal_pipeline_db}
+      uri: ${SPRING_DATA_MONGODB_URI}
       auto-index-creation: true
 
   security:
     jwt:
-      secret: mySuperSecretKey12345678901234567890
+      secret: ${JWT_SECRET}
       expiration: 86400000 # 24 hours in milliseconds
 
 server:
-  port: 8081
+  port: 8080
   address: 0.0.0.0
   error:
     include-message: always
